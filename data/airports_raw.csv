@@ -1,0 +1,19 @@
+airport_code,airport_name,city,country,timezone
+JFK,John F. Kennedy International Airport,New York,USA,America/New_York
+LAX,Los Angeles International Airport,Los Angeles,USA,America/Los_Angeles
+ORD,O'Hare International Airport,Chicago,USA,America/Chicago
+LHR,Heathrow Airport,London,UK,Europe/London
+CDG,Charles de Gaulle Airport,Paris,France,Europe/Paris
+DXB,Dubai International Airport,Dubai,UAE,Asia/Dubai
+DEL,Indira Gandhi International Airport,Delhi,India,Asia/Kolkata
+BOM,Chhatrapati Shivaji Maharaj Intl Airport,Mumbai,India,Asia/Kolkata
+SIN,Singapore Changi Airport,Singapore,Singapore,Asia/Singapore
+HND,Haneda Airport,Tokyo,Japan,Asia/Tokyo
+SYD,Sydney Kingsford Smith Airport,Sydney,Australia,Australia/Sydney
+FRA,Frankfurt Airport,Frankfurt,Germany,Europe/Berlin
+GRU,Sao Paulo/Guarulhos Intl Airport,Sao Paulo,Brazil,America/Sao_Paulo
+JNB,O.R. Tambo International Airport,Johannesburg,South Africa,Africa/Johannesburg
+YYZ,Toronto Pearson International Airport,Toronto,Canada,America/Toronto
+jfk,John F Kennedy Intl, New York ,,America/New_York
+LHR,Heathrow airport ,London,United Kingdom,
+DEL,IGI Airport,New Delhi,india,Asia/Kolkata

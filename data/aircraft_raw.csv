@@ -1,0 +1,43 @@
+aircraft_id,model,manufacturer,capacity,year_manufactured
+AC001,Boeing 777-300ER,Boeing,391,2009
+AC002,Boeing 777-300ER,BOEING,400 seats,2011
+AC003,Boeing 737-800,boeing,192,2022
+AC004,Bombardier CRJ900,Bombardier,94,2010
+AC005,Airbus A321neo,AIRBUS,219,2015
+AC006,Embraer E190,Embraer,96,2013
+AC007,Bombardier CRJ900,Bombardier,93,2007
+AC008,Airbus A321neo,Airbus,224 seats,2012
+AC009,Boeing 777-300ER,Boeing,394,2019
+AC010,Airbus A321neo,Airbus,217,2013
+AC011,Boeing 777-300ER,BOEING,400,2012
+AC012,Embraer E190,EMBRAER,99,2022
+AC013,Airbus A321neo,airbus,215 seats,2015
+AC014,Boeing 777-300ER,BOEING,394,2015
+AC015,Bombardier CRJ900,bombardier,91,2009
+AC016,Airbus A320neo,Airbus,183,2018
+AC017,Embraer E190,  Embraer  ,100,2021
+AC018,Boeing 737-800,Boeing,185,2018
+AC019,Embraer E190,Embraer,101,2013
+AC020,Boeing 737-800,Boeing,194,2022
+AC021,Airbus A321neo,Airbus,216,2005
+AC022,Airbus A350-900,Airbus,328,2008
+AC023,Airbus A350-900,Airbus,330,2016
+AC024,Boeing 737-800,Boeing,193 seats,2016
+AC025,Airbus A350-900,AIRBUS,323,2007
+AC026,Bombardier CRJ900,BOMBARDIER,86,2009
+AC027,Bombardier CRJ900,Bombardier,93,2018
+AC028,Airbus A320neo,airbus,179,2016
+AC029,Bombardier CRJ900,Bombardier,86 seats,2005
+AC030,Airbus A320neo,AIRBUS,184 seats,2006
+AC031,Boeing 737-800,BOEING,189,2020
+AC032,Boeing 787-9,Boeing,294,2020
+AC033,Airbus A320neo,airbus,176,2018
+AC034,Boeing 737-800,boeing,194,2006
+AC035,Airbus A321neo,AIRBUS,216,2019
+AC036,Boeing 787-9,boeing,289,2007
+AC037,Boeing 777-300ER,Boeing,391,2005
+AC038,Airbus A320neo,Airbus,177,2017
+AC039,Boeing 787-9,boeing,,2017
+AC040,Bombardier CRJ900,Bombardier,89,2022
+AC004,Bombardier CRJ900,Bombardier,94,2010
+AC011,Boeing 777-300ER,BOEING,400,2012
