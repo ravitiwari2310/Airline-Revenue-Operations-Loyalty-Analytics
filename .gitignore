@@ -1,0 +1,10 @@
+# Power BI temporary and local files
+*.tmp
+*.bak
+~$*
+# Local data extracts (review before committing)
+data/raw/
+data/private/
+# OS files
+.DS_Store
+Thumbs.db
