@@ -1,141 +1,169 @@
-# Airline Revenue, Operations & Loyalty Analytics
 
-**An interactive Power BI project for exploring airline revenue, flight operations, and passenger loyalty.**
+# ✈️ Airline Revenue, Operations & Loyalty Analytics
 
-This project brings together flight, booking, passenger, crew, aircraft, airport, and revenue information in a Power BI reporting model. It presents a three-page dashboard concept covering executive performance, on-time operations, and revenue and loyalty analytics.
+**Power BI | Power Query | DAX**
 
-> **Portfolio note:** The Power BI screenshots and model screenshot were supplied for this documentation. The `.pbix` file, source datasets, Power Query M scripts, and DAX definitions were not supplied with this package. Therefore, implementation details that cannot be confirmed from the screenshots or project description are explicitly marked as requiring verification.
+An interactive Power BI dashboard built to analyse airline revenue, flight operations, and passenger loyalty.
 
-## Project overview
+The project brings together different airline data domains to create a single reporting view. It covers three main areas: overall business performance, flight operations, and revenue and customer loyalty.
 
-Airline teams need to understand operational reliability alongside revenue generation and passenger value. This project organizes several airline data domains into a reporting model and defines metrics that can help decision-makers explore performance by route, fare class, month, aircraft, country, and loyalty tier.
+---
 
-The resume-level implementation summary is:
+## ★ Project Overview
 
-- Consolidated flight, booking, passenger, and revenue data from **7 raw tables** with duplicate keys and mixed date formats into a reporting view.
-- Cleaned and transformed data in **Power Query (M)**.
-- Modelled **4 fact tables and 3 dimension tables**, supported by a calendar table.
-- Developed **10+ DAX measures** for operational, revenue, ancillary, and loyalty analysis.
-- Structured a **3-page interactive Power BI dashboard** with executive KPIs, on-time performance, and revenue reporting.
+The goal of this project was to understand how an airline performs across its operations and revenue streams.
 
-## Business problem
+I worked with flight, booking, passenger, crew, aircraft, airport, and revenue data to build a reporting model and create an interactive three-page dashboard.
 
-Airline performance is multi-dimensional. Flight status and delays affect service reliability, while ticket and ancillary sales contribute to revenue. Passenger loyalty information adds another view of customer value. When these data domains are stored in separate raw tables, inconsistent date formats and duplicate keys can make reporting and comparison difficult.
+**What I worked on:**
 
-The project addresses this reporting challenge by preparing a unified analytical model and presenting the results through an interactive dashboard.
+- Combined data from **7 raw tables** containing duplicate keys and inconsistent date formats.
+- Cleaned and transformed data using **Power Query (M)**.
+- Designed a data model with **4 fact tables and 3 dimension tables**, along with a calendar table.
+- Created **10+ DAX measures** for revenue, flight performance, and passenger analysis.
+- Built a **3-page interactive Power BI dashboard**.
 
-See [Problem Statement](docs/PROBLEM_STATEMENT.md) for the detailed business framing.
+---
 
-## Objectives
+## ★ Business Problem
 
-1. Combine the relevant airline data domains into a consistent reporting layer.
-2. Clean inconsistent dates and address duplicate-key issues during preparation.
-3. Build a dimensional Power BI model that supports cross-functional analysis.
-4. Define DAX metrics for flight operations, revenue, ancillary revenue, and passenger loyalty.
-5. Present decision-support information through three dashboard pages.
+Airline performance is not just about the number of flights or the revenue generated.
 
-## Tools and technologies
+Delays and cancellations affect operational performance, while ticket sales, ancillary services, and passenger loyalty contribute to business revenue.
 
-| Tool / technology | Use in the project |
+When this information is spread across multiple tables, analysing it together becomes difficult.
+
+This project brings these datasets into one reporting model so that different aspects of airline performance can be explored from a single dashboard.
+
+---
+
+## ★ Tools & Technologies
+
+| Tool | Purpose |
 |---|---|
-| Microsoft Power BI | Data model, measures, interactive reports |
+| Power BI | Dashboard and data modelling |
 | Power Query (M) | Data cleaning and transformation |
-| DAX | KPI and analytical measure development |
-| Calendar table | Date-based reporting and monthly analysis |
+| DAX | KPI calculations and measures |
+| Calendar Table | Date-based and monthly analysis |
 
-No SQL, Python, Excel automation, or external database technology is claimed in this documentation because these were not identified in the supplied project description.
+---
 
-## Dataset overview
+## ★ Data Model
 
-The project description states that seven raw tables were consolidated. The supplied model screenshot visibly shows these model objects:
+The reporting model consists of four fact tables and three dimension tables, supported by a calendar table.
 
-| Model object | Visible fields / role |
+| Tables | Purpose |
 |---|---|
-| `flights_raw` | Flight identifiers, flight number, airline, aircraft, origin, destination, route, scheduled and actual departure/arrival, delay, and status |
-| `Fact_bookings` | Booking date and ID, booking status, fare class, flight ID, passenger ID, payment method, ticket price |
-| `fact_crew_raw` | Crew ID/name, employee ID, flight ID, role |
-| `fact_revenue` | Flight ID and revenue date |
-| `dim_aircraft` | Aircraft ID, capacity, manufacturer, model, year manufactured |
-| `dim_airports` | Airport code/name, city, country, timezone |
-| `dim_passengers` | Passenger ID, date of birth, email, full name, loyalty tier, nationality, phone |
-| `Query1` | A `Date` field; appears to serve as a calendar/date table |
-| `Revenue Table` | `Components` and `Order`; appears to support revenue-component reporting |
+| `flights_raw` | Flight details, routes, delays and status |
+| `Fact_bookings` | Booking details, fare class and ticket price |
+| `fact_crew_raw` | Crew information and flight assignments |
+| `fact_revenue` | Flight revenue and revenue date |
+| `dim_aircraft` | Aircraft model, manufacturer and capacity |
+| `dim_airports` | Airport, city, country and timezone |
+| `dim_passengers` | Passenger information and loyalty tier |
 
-The screenshot shows these objects, but the exact source-to-model mapping and whether every displayed object is one of the seven raw source tables require verification against the PBIX and source files. The exact meaning and contents of `Revenue Table` also require verification.
+Additional model objects visible in the supplied screenshot include `Query1` (calendar/date table) and `Revenue Table` (revenue components).
 
-See [Data Dictionary](docs/DATA_DICTIONARY.md) and [Project Documentation](docs/PROJECT_DOCUMENTATION.md).
+![Power BI Data Model](assets/screenshots/power_bi_data_model.webp)
 
-## Data model
+---
 
-The resume description specifies **4 fact tables and 3 dimension tables**, plus a calendar table. The model screenshot visibly includes the four fact-like objects `flights_raw`, `Fact_bookings`, `fact_crew_raw`, and `fact_revenue`, and the three dimensions `dim_aircraft`, `dim_airports`, and `dim_passengers`.
+## ★ Dashboard & Analysis
 
-![Power BI data model](assets/screenshots/power_bi_data_model.webp)
-
-*The screenshot is a visual reference. Confirm cardinality, filter direction, active/inactive relationships, and key columns in the PBIX before treating this image as a formal relationship specification.*
-
-## Dashboard pages
+The dashboard is divided into three pages.
 
 ### 1. Executive Overview
 
-The page provides high-level reporting for revenue, flight volume, on-time rate, and route/fare-class comparisons. The screenshot also shows monthly revenue and flight status visuals.
+![Executive Overview](assets/screenshots/executive_overview.webp)
 
-![Executive overview dashboard](assets/screenshots/executive_overview.webp)
+A quick look at the overall airline performance.
 
-Visible items include total revenue (**30.06M**), total flights (**321**), on-time rate (**22.74%**), load factor (**0.58%** as displayed), revenue by route, flight count by status, monthly revenue, and revenue by fare class.
+**Key metrics displayed:**
+
+- Total Revenue: **30.06M**
+- Total Flights: **321**
+- On-Time Rate: **22.74%**
+- Load Factor: **0.58%** (as displayed)
+
+**Analysis includes:**
+
+- Revenue by route
+- Flight distribution by status
+- Monthly revenue trends
+- Revenue by fare class
 
 ### 2. On-Time Performance
 
-This page focuses on operational reliability, delay, cancellation, and flight status.
+![On-Time Performance](assets/screenshots/on_time_performance.webp)
 
-![On-time performance dashboard](assets/screenshots/on_time_performance.webp)
+This page focuses on flight reliability and operational performance.
 
-Visible items include total flights (**321**), average delay (**119.44**; unit not shown), cancellation rate (**26%**), on-time rate (**22.74%**), flight count by status, cancellation rate by route, and average delay by month. The screenshot shows slicers for model, country, and status.
+**Key metrics displayed:**
 
-### 3. Revenue and Loyalty Analysis
+- Total Flights: **321**
+- Average Delay: **119.44**
+- Cancellation Rate: **26%**
+- On-Time Rate: **22.74%**
 
-This page examines revenue composition, revenue per flight, ancillary revenue, and passenger lifetime value.
+**Analysis includes:**
 
-![Revenue and loyalty analysis dashboard](assets/screenshots/revenue_and_loyalty_analysis.webp)
+- Flight count by status
+- Cancellation rate by route
+- Average delay by month
+- Filters for aircraft model, country, and flight status
 
-Visible items include total flights (**321**), on-time rate (**22.74%**), ancillary revenue percentage (**11.67%**), revenue per flight (**75.14K**), a revenue-components visual, a top-five passenger lifetime-value table, and a route-level scatter plot. Slicers for fare class and loyalty tier are visible.
+### 3. Revenue & Loyalty Analysis
 
-## KPI catalogue
+![Revenue and Loyalty Analysis](assets/screenshots/revenue_and_loyalty_analysis.webp)
 
-| KPI / metric | What it is intended to communicate | Evidence / status |
-|---|---|---|
-| Total revenue | Overall revenue represented in the report | Visible in Executive Overview: 30.06M |
-| Total flights | Flight volume in the selected reporting context | Visible: 321 |
-| On-time rate | Share of flights classified as on time | Visible: 22.74% |
-| Average delay | Average recorded delay | Visible: 119.44; unit and exact calculation require verification |
-| Cancellation rate | Share of flights cancelled | Visible: 26%; exact denominator requires verification |
-| Ancillary revenue % | Ancillary revenue as a share of a revenue base | Visible: 11.67%; denominator requires verification |
-| Revenue per flight | Revenue divided by flight count, or the implemented equivalent | Visible: 75.14K; exact formula requires verification |
-| Passenger lifetime value | Passenger-level value used for ranking | Top-five table visible; calculation requires verification |
-| Load factor | Capacity utilization measure | Visible as 0.58%; unit/format and formula require verification |
+This page looks at how revenue is generated and how passenger loyalty contributes to customer value.
 
-The project description states that 10+ DAX measures were developed. The full measure names and formulas were not supplied, so this repository documents metric intent without fabricating DAX.
+**Key metrics displayed:**
 
-## Key observations from the supplied dashboard screenshots
+- Total Flights: **321**
+- On-Time Rate: **22.74%**
+- Ancillary Revenue: **11.67%**
+- Revenue per Flight: **75.14K**
 
-These are visual observations, not independently validated business conclusions:
+**Analysis includes:**
 
-- The Executive Overview displays **321 flights** and an **on-time rate of 22.74%**.
-- The On-Time Performance page displays an **average delay of 119.44** and a **cancellation rate of 26%**.
-- The Revenue and Loyalty page displays **11.67% ancillary revenue** and **75.14K revenue per flight**.
-- The revenue page includes a passenger lifetime-value ranking with loyalty tiers.
-- Route-level comparisons are included across revenue and operational pages.
+- Revenue contribution by component
+- Top 5 passengers by lifetime value
+- Route-level revenue comparison
+- Fare class and loyalty tier filters
 
-Metric definitions, filters, date coverage, and the underlying data should be checked in Power BI before using these figures in a business decision or interview presentation.
+---
 
-## Repository structure
+## ★ Key Metrics
+
+| Metric | Dashboard Value |
+|---|---:|
+| Total Revenue | 30.06M |
+| Total Flights | 321 |
+| On-Time Rate | 22.74% |
+| Average Delay | 119.44 |
+| Cancellation Rate | 26% |
+| Ancillary Revenue % | 11.67% |
+| Revenue per Flight | 75.14K |
+| Load Factor | 0.58% |
+
+*Values are taken from the supplied dashboard screenshots. Some metric definitions, units, and calculation formulas still need verification against the original PBIX file.*
+
+---
+
+## ★ Repository Structure
 
 ```text
 airline-revenue-operations-loyalty-analytics/
+│
 ├── README.md
+│
 ├── dashboard/
 │   └── README.md
+│
 ├── data/
 │   └── README.md
+│
 ├── docs/
 │   ├── PROBLEM_STATEMENT.md
 │   ├── SOLUTION_APPROACH.md
@@ -145,6 +173,7 @@ airline-revenue-operations-loyalty-analytics/
 │   ├── WORKFLOW.md
 │   ├── INSIGHTS.md
 │   └── SETUP_GUIDE.md
+│
 └── assets/
     └── screenshots/
         ├── executive_overview.webp
@@ -153,47 +182,56 @@ airline-revenue-operations-loyalty-analytics/
         └── power_bi_data_model.webp
 ```
 
-## Setup and usage
+---
 
-1. Install or open **Microsoft Power BI Desktop**.
-2. Obtain the original `.pbix` file and the source data through an authorized project source.
-3. Place the PBIX file in `dashboard/` (see `dashboard/README.md`).
-4. If the PBIX uses local file paths, update the source paths in Power Query.
-5. Refresh the data and review any query errors.
-6. Check model relationships, date-table configuration, and measure definitions.
-7. Use the report page tabs and slicers to explore the dashboard.
+## ★ How to Use
 
-Detailed instructions are in [Setup Guide](docs/SETUP_GUIDE.md).
+1. Install [Power BI Desktop](https://www.microsoft.com/en-us/power-platform/products/power-bi/desktop).
+2. Obtain the original `.pbix` file and source datasets.
+3. Place the PBIX file inside the `dashboard/` folder.
+4. Update the source file paths in Power Query if required.
+5. Refresh the data and check for errors.
+6. Review the relationships and DAX measures.
+7. Navigate through the three report pages and use the available filters.
 
-## Limitations and items to verify
-
-- The `.pbix` and source data files were not included in the supplied materials.
-- Exact DAX formulas and the complete list of 10+ measures were not supplied.
-- Power Query M steps, source table names, row counts, date range, and refresh process were not supplied.
-- The model screenshot does not provide enough detail to document every relationship confidently.
-- Units and denominators for some displayed metrics require verification.
-- Some chart labels and displayed values appear repeated or truncated in the screenshots; validate the visuals in the PBIX.
-- Dataset source, licensing, and permission to redistribute data are unknown.
-
-## Future improvements
-
-These are recommendations, not completed project features:
-
-- Add a formal data dictionary with data types, definitions, and key constraints.
-- Document and test every DAX measure, including denominator and blank-value handling.
-- Add data-quality checks for duplicate business keys, missing dates, and unmatched foreign keys.
-- Define a certified date table and document its relationship to each fact table.
-- Add a refresh and deployment guide for Power BI Service if deployment is intended.
-- Add drill-through pages and tooltip definitions where they improve analysis.
-- Validate KPI definitions with airline business stakeholders.
-
-## Author
-
-**Rohit Tiwari**
-
-Project portfolio: Airline Revenue, Operations & Loyalty Analytics  
-Tools: Power BI · Power Query (M) · DAX
+For more details, refer to `docs/SETUP_GUIDE.md`.
 
 ---
 
-*This repository contains documentation and dashboard screenshots. Add the original PBIX and permitted source files before presenting it as a fully reproducible project.*
+## ★ Future Improvements
+
+- Add more detailed passenger segmentation.
+- Improve data quality checks for duplicate and missing records.
+- Validate all KPI calculations and DAX measures.
+- Add drill-through pages for route and passenger-level analysis.
+- Improve the dashboard with additional operational and financial metrics.
+- Document the complete data refresh and deployment process.
+
+---
+
+## ★ Project Files & Documentation
+
+Additional documentation is available in the `docs/` folder:
+
+- [Problem Statement](docs/PROBLEM_STATEMENT.md)
+- [Solution Approach](docs/SOLUTION_APPROACH.md)
+- [Project Documentation](docs/PROJECT_DOCUMENTATION.md)
+- [Data Dictionary](docs/DATA_DICTIONARY.md)
+- [DAX Measures](docs/DAX_MEASURES.md)
+- [Workflow](docs/WORKFLOW.md)
+- [Insights](docs/INSIGHTS.md)
+- [Setup Guide](docs/SETUP_GUIDE.md)
+
+---
+
+## ★ Author
+
+**Ravi Tiwari**
+
+**Project:** Airline Revenue, Operations & Loyalty Analytics
+
+**Technologies:** Power BI | Power Query (M) | DAX
+
+---
+
+*Note: This repository currently contains project documentation and dashboard screenshots. The original PBIX file and source datasets are not included. Some model relationships and KPI calculations should be verified against the original project files.*
