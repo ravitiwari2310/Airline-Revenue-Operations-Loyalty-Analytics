@@ -191,17 +191,3 @@ For additional details, check `docs/SETUP_GUIDE.md`.
 
 ---
 
-## ★ Possible Improvements
-
-Some things that could be added to make the report more useful:
-
-- More detailed passenger segmentation.
-- Better checks for duplicate and missing records.
-- Validation of all KPI calculations and DAX measures.
-- Drill-through analysis for individual routes and passengers.
-- Additional operational and financial KPIs.
-- A documented data refresh and deployment process.
-
----
-
-*Note: The repository currently contains documentation and dashboard screenshots. The original PBIX file and source datasets are not included. Some relationships and KPI calculations still need to be verified against the original project files.*
